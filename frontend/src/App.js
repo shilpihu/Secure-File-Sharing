@@ -17,8 +17,8 @@ function App() {
           <Route path="/decrypt" element={<DecryptPage />} />
           <Route path="/dashboard" element={<DashboardPage />} />
         </Routes>
+        <Toaster position="top-right" />
       </BrowserRouter>
-      <Toaster position="top-right" />
     </div>
   );
 }
