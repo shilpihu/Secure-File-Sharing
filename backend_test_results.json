@@ -1,0 +1,56 @@
+{
+  "timestamp": "2025-10-31T08:04:26.906264",
+  "total_tests": 8,
+  "passed_tests": 8,
+  "success_rate": "100.0%",
+  "test_details": [
+    {
+      "test": "API Root Endpoint",
+      "success": true,
+      "details": "Status: 200, Message: Secure File Encryption & Sharing API",
+      "timestamp": "2025-10-31T08:04:26.554744"
+    },
+    {
+      "test": "File Upload",
+      "success": true,
+      "details": "File ID: 68c35354..., Token: t7vBvNV3...",
+      "timestamp": "2025-10-31T08:04:26.613476"
+    },
+    {
+      "test": "File Info",
+      "success": true,
+      "details": "Filename: test_file.txt, Downloads: 0/3",
+      "timestamp": "2025-10-31T08:04:26.655584"
+    },
+    {
+      "test": "File Download",
+      "success": true,
+      "details": "Downloaded 47 bytes, Type: application/octet-stream",
+      "timestamp": "2025-10-31T08:04:26.702301"
+    },
+    {
+      "test": "Invalid Token Security",
+      "success": true,
+      "details": "Status: 403 (expected 403)",
+      "timestamp": "2025-10-31T08:04:26.740070"
+    },
+    {
+      "test": "Non-existent File",
+      "success": true,
+      "details": "Status: 404 (expected 404)",
+      "timestamp": "2025-10-31T08:04:26.819357"
+    },
+    {
+      "test": "File Revoke",
+      "success": true,
+      "details": "Message: Access revoked successfully",
+      "timestamp": "2025-10-31T08:04:26.861976"
+    },
+    {
+      "test": "Download After Revoke",
+      "success": true,
+      "details": "Status: 403 (expected 403 for revoked file)",
+      "timestamp": "2025-10-31T08:04:26.905576"
+    }
+  ]
+}
