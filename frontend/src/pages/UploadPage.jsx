@@ -115,11 +115,30 @@ export default function UploadPage() {
     }
   };
 
-  const copyToClipboard = (text, field) => {
-    navigator.clipboard.writeText(text);
-    setCopiedField(field);
-    toast.success('Copied to clipboard!');
-    setTimeout(() => setCopiedField(''), 2000);
+  const copyToClipboard = async (text, field) => {
+    try {
+      await navigator.clipboard.writeText(text);
+      setCopiedField(field);
+      toast.success('Copied to clipboard!');
+      setTimeout(() => setCopiedField(''), 2000);
+    } catch (error) {
+      // Fallback for clipboard permission issues
+      const textArea = document.createElement('textarea');
+      textArea.value = text;
+      textArea.style.position = 'fixed';
+      textArea.style.left = '-999999px';
+      document.body.appendChild(textArea);
+      textArea.select();
+      try {
+        document.execCommand('copy');
+        setCopiedField(field);
+        toast.success('Copied to clipboard!');
+        setTimeout(() => setCopiedField(''), 2000);
+      } catch (err) {
+        toast.error('Failed to copy. Please copy manually.');
+      }
+      document.body.removeChild(textArea);
+    }
   };
 
   const resetForm = () => {
